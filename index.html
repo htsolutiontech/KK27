@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiến lược cho 2027</title>
+<style>
+:root{--nav:#102927;--ink:#182d2a;--muted:#4d625b;--line:#d9e4dd;--paper:#fff;--base:#f2f5ef;--accent:#126950;--soft:#e3f2e9;--warn:#795017;--sand:#f8efd9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:var(--paper);color:var(--ink);font-weight:650}
+button:hover{border-color:var(--accent)}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid #138c67;outline-offset:3px}
+.shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);color:#fff;padding:26px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px;margin-bottom:36px;font-size:16px;font-weight:700;line-height:1.25}
+.mark{display:grid;place-items:center;background:#a7e5bf;color:var(--nav);border-radius:12px;width:43px;height:43px;flex:none}
+.brand small{display:block;color:#b8cdc3;font-weight:500;margin-top:5px}
+nav{display:grid;gap:7px}
+nav button{background:transparent;color:#d4e7dc;border-color:transparent;text-align:left}
+nav button[aria-current="page"]{background:#245044;color:#fff}
+main{width:min(1240px,100%);margin-inline:auto;padding:34px clamp(18px,4vw,52px) 60px}
+.hero{background:#dcebe1;border:1px solid #cadfd1;border-radius:18px;padding:26px clamp(16px,3vw,32px);margin-bottom:20px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.13;letter-spacing:-.04em}
+h2{font-size:24px;letter-spacing:-.025em}
+h3{font-size:17px}
+p+p{margin-top:8px}
+.hero p,.sub{color:var(--muted);margin-top:7px}
+.profile,.tiles,.row,.evidence{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.profile{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:end;gap:12px;padding:15px;margin-bottom:15px}
+label{display:grid;gap:4px;font-weight:650;font-size:13px}
+input,select,textarea{min-width:0;width:100%;background:white;color:var(--ink);border:1px solid #acbfb3;border-radius:7px;padding:8px 9px}
+textarea{resize:vertical;min-height:66px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:24px;overflow:hidden}
+.tile{padding:14px 18px}
+.tile+.tile{border-left:1px solid var(--line)}
+.tile strong{display:block;font-size:27px;line-height:1.1}
+.tile span{color:var(--muted);font-size:13px}
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.primary{background:var(--accent);border-color:var(--accent);color:white}
+.hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+#screen{display:grid;gap:10px}
+.row,.evidence{padding:14px 16px}
+summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,185px) auto;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';color:var(--accent);font-weight:700}
+details[open]>summary::after{content:'−'}
+summary .meta,.meta{color:var(--muted);font-size:13px}
+.rating{text-align:right;color:var(--accent);font-weight:700;font-size:13px}
+.scorebar{height:5px;background:#e5ede8;border-radius:8px;margin-top:4px;overflow:hidden}
+.scorebar i{display:block;background:var(--accent);height:100%}
+.body{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:11px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.note{background:var(--soft);border-radius:8px;padding:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);color:var(--accent);padding:3px 8px;border-radius:14px;margin:5px 0}
+.tag.caution{background:var(--sand);color:var(--warn)}
+.finding+.finding{border-top:1px solid var(--line);padding-top:10px}
+.sources{font-size:13px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.actions{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#status{min-height:22px;color:var(--muted);font-size:13px;margin-top:12px}
+.empty{border:1px dashed #acbfb3;padding:25px;border-radius:10px}
+.recommendations{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;scroll-margin-top:16px}
+.recommendations h2{font-size:21px}
+.recommendation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;list-style:none;padding:0;margin:10px 0 0}
+.recommendation-list li{border-top:1px solid var(--line);padding:10px 0}
+.recommendation-list h3{font-size:15px}
+.recommendation-link{padding:0;border:0;border-radius:3px;background:transparent;color:var(--accent);text-align:left;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.recommendation-list p{margin:4px 0;font-size:14px}
+@media(max-width:760px){.recommendation-list{grid-template-columns:1fr}}
+#paper{display:none}
+@media(max-width:760px){.shell{display:block}aside{height:auto;position:static;padding:13px}.brand{margin-bottom:12px}nav{display:flex;flex-wrap:wrap}nav button{padding:7px 9px}.profile,.grid,.grid.two{grid-template-columns:1fr}.tile{padding:10px}.hero{padding:17px}.row,.evidence{padding:11px}main{padding-top:17px}}
+@media(max-width:410px){summary{grid-template-columns:minmax(0,1fr) minmax(70px,106px) auto;gap:6px}}
+@media print{.shell{display:none}#paper{display:block;font:11pt/1.45 system-ui;color:black}#paper article{break-inside:avoid;padding:12px 0;border-bottom:1px solid #bbb}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><span class="mark" aria-hidden="true">27</span><span>Chiến lược KK (Pilot)<small>Khách sạn & cơ sở cho thuê</small></span></div>
+ <nav aria-label="Mục công cụ">
+ <button data-tab="assessment" aria-current="page">Đánh giá xu hướng</button>
+ <button data-tab="plan">Kế hoạch 2027</button>
+ <button data-tab="evidence">Kiểm chứng nguồn</button>
+ </nav>
+</aside>
+<main>
+ <header class="hero"><h1>Chiến lược lưu trú 2027</h1><p>Chấm mức độ phù hợp của 10 xu hướng Exely, chọn việc cần thử và theo dõi kết quả tại cơ sở của anh.</p></header>
+ <section class="recommendations" id="recommendations" aria-labelledby="recommendations-title" hidden></section>
+ <div class="profile" id="profile">
+ <label>Tên cơ sở<input data-profile="name" placeholder="Tên khách sạn hoặc cơ sở lưu trú"></label>
+ <label>Loại hình<select data-profile="type"><option value="">Chọn loại hình</option><option>Khách sạn</option><option>Homestay / nhà nghỉ</option><option>Căn hộ / villa cho thuê</option><option>Khác</option></select></label>
+ <label>Địa bàn<input data-profile="location" placeholder="Tỉnh/thành, khu vực"></label>
+ </div>
+ <div class="tiles" aria-label="Tiến độ đánh giá">
+ <div class="tile"><strong id="rated">0/10</strong><span>Đã chấm điểm</span></div>
+ <div class="tile"><strong id="local">0</strong><span>Có ghi nhận dữ liệu tại cơ sở</span></div>
+ <div class="tile"><strong id="planned">0</strong><span>Việc trong kế hoạch</span></div>
+ </div>
+ <div class="heading"><h2 id="title" tabindex="-1"></h2><div class="toolbar" id="toolbar"></div></div>
+ <p class="hint" id="hint"></p>
+ <section id="screen" aria-labelledby="title"></section>
+ <p id="status" role="status"></p>
+</main>
+</div>
+<div id="paper"></div>
+<script>
+const links = {
+ exely:['Exely · Hồ sơ nhà cung cấp','https://exely.com/ai-info/'],
+ exelyReport:['Exely · Báo cáo xu hướng 2027 (PDF)','./reporthotel.pdf'],
+ exelyLibrary:['Thư viện tài liệu Exely','https://exely.com/ebooks/'],
+ exelyAi:['Exely · Kiểm tra website cho tìm kiếm AI','https://exely.com/ebooks/website-hotel-aitech-check/'],
+ exelyOta:['Exely · Giảm phụ thuộc OTA','https://exely.com/ebooks/direct-bookings-strategy/'],
+ exelyPeak:['Exely · Chuẩn bị mùa cao điểm','https://exely.com/ebooks/peak-season-checklist/'],
+ exelyUpsell:['Exely · Thiết lập dịch vụ trả phí','https://exely.com/help/kb282487/'],
+ agoda:['Agoda · Asia Travel Pulse 2027','https://www.agoda.com/press/agoda-2027-asia-travel-pulse-53-of-asian-travelers-plan-with-ai-but-89-want-the-final-say-on-hotel-bookings/'],
+ site26:['SiteMinder · Changing Traveller 2026','https://www.siteminder.com/news/changing-traveller-report-2026/'],
+ site27:['SiteMinder · Changing Traveller 2027','https://www.siteminder.com/news/changing-traveller-report-2027/'],
+ amadeus:['Amadeus · Travel Dreams 2026','https://connect.amadeus-hospitality.com/hubfs/Amadeus-Travel-Dreams-Report-2026.pdf'],
+ climate:['Booking.com · Travel & Sustainability 2026','https://news.booking.com/bookingcom-research-reveals-how-climate-uncertainty-is-reshaping-peak-season-travel/'],
+ expedia:['Expedia · Unpack ’27','https://www.expedia.com/unpack27'],
+ nyu:['NYU SPS · State of Distribution 2026','https://beta.sps.nyu.edu/about/news-and-ideas/articles/press-releases/2026/more-than-50-of-hotels-use-ai-but-under-10-see-real-impact-rategain-nyu-sps-hedna.html'],
+ rategain:['RateGain · State of Distribution 2026','https://rategain.com/press-release/state-of-distribution-2026-launch/'],
+ europe:['Booking.com · European Accommodation Barometer 2026','https://news.booking.com/2026-european-accommodation-barometer-challenges-concerns-and-diverging-outlooks/'],
+ vn:['Cục Du lịch Quốc gia Việt Nam · Thống kê khách quốc tế','https://vietnamtourism.gov.vn/statistic/international']
+};
+const trends = [
+ ['Tìm kiếm qua AI','Bán phòng','Kiểm tra 5 câu hỏi khách thường hỏi. Cập nhật nội dung phòng, tiện nghi và chính sách trên website hoặc trang giới thiệu.', 'Lượt đặt xác nhận từ nguồn AI', 'Web analytics và đặt phòng đã xác nhận theo nguồn giới thiệu. Ghi cả số tuyệt đối và tỷ lệ trên tổng đặt phòng.',[
+ ['Exely: +777% lượt truy cập từ AI, +930% lượt đặt và +834% đêm phòng','Nội bộ Exely','So sánh tháng 5–10/2026 với cùng kỳ 2025 trong nhóm khách sạn đối tác. Thiếu số tuyệt đối, cỡ mẫu và quy tắc gán nguồn AI. Tăng trưởng cao có thể xuất phát từ nền thấp.',['exelyReport']],
+ ['Agoda: 57% muốn tự đặt khách sạn','Cần sửa cách diễn giải','57% trả lời câu hỏi về quyền tự đặt. 53% cho biết đang dùng AI để lên kế hoạch. Đây là hai câu hỏi riêng. Khảo sát hơn 3.300 người ở 11 thị trường châu Á.',['agoda']]]],
+ ['OTA và đặt trực tiếp','Bán phòng','Thử một quyền lợi đặt trực tiếp. So sánh doanh thu sau hoa hồng và chi phí thu hút khách giữa các kênh.', 'Doanh thu ròng/đêm phòng theo kênh', 'Đối soát đặt phòng, hoa hồng và chi phí trực tiếp. So cùng hạng phòng, khung ngày và trạng thái hủy.',[
+ ['Exely: OTA chiếm 87,12% đêm phòng năm 2026','Nội bộ Exely','So với 84,72% năm 2024 trong tập khách sạn sử dụng Exely. Thiếu quy mô, cơ cấu mẫu, độ phủ kênh và kỳ chốt năm 2026.',['exelyReport']],
+ ['SiteMinder: 18% khách bắt đầu trên OTA dự định đặt trực tiếp','Khớp nguồn gốc','Khảo sát 12.000 khách tại 14 quốc gia. Mẫu số là nhóm bắt đầu tìm trên OTA. Chỉ số khảo sát về đường đi dự kiến, cần đo chuyển đổi thật tại cơ sở.',['site26']]]],
+ ['Cá nhân hóa kỳ lưu trú','Trải nghiệm','Thử hỏi một nhu cầu trước khi đến, ví dụ giường phụ hay giờ đến muộn. Đo mức khách chọn và khả năng đáp ứng.', 'Tỷ lệ khách chọn tiện ích phù hợp', 'Mẫu số là khách nhận cùng đề nghị. Đo cả tỷ lệ phục vụ đúng yêu cầu và chi phí phát sinh.',[
+ ['Amadeus: 74% muốn cá nhân hóa chuyến đi','Khớp nguồn gốc','Khảo sát khách toàn cầu. Mức quan tâm cần được đối chiếu với hành vi và chi phí phục vụ của từng nhóm khách tại cơ sở.',['amadeus']]]],
+ ['Thời tiết và dịch chuyển mùa vụ','Bán phòng','Theo dõi đặt phòng và hủy theo tuần. Thử chính sách đổi ngày cho một nhóm ngày có nhu cầu thấp.', 'Tỷ lệ đặt phòng đổi ngày thành công', 'Kết hợp tốc độ nhận đơn tại cùng mốc trước ngày đến, lý do hủy, lịch sự kiện và dữ liệu thời tiết địa phương.',[
+ ['Booking.com: 74% cân nhắc thời tiết cực đoan','Khớp nguồn gốc','Tỷ lệ khảo sát toàn cầu khi chọn cả điểm đến và thời điểm. Dùng lịch mùa vụ và lý do hủy địa phương khi lập kế hoạch.',['climate']],
+ ['Exely: tỷ trọng đêm tháng 8 ở Thổ Nhĩ Kỳ giảm 20,58% → 16,54%','Nội bộ Exely','So sánh 2025–2026. Thiếu mẫu và mẫu số chi tiết. Chênh lệch ở một thị trường chưa xác định được tác động của thời tiết hoặc quá tải du lịch.',['exelyReport']]]],
+ ['Khách đi một mình','Trải nghiệm','Thử gói 1 khách cho ngày thấp điểm, có bàn làm việc hoặc hướng dẫn tự nhận phòng tùy loại hình.', 'Lãi góp/đêm phòng của gói 1 khách', 'Dùng số khách mỗi đơn và mục đích chuyến đi nếu có. So với nhóm ngày và hạng phòng tương đương.',[
+ ['SiteMinder: 16,1% dự định đi một mình, từ 13,8%','Khớp nguồn gốc','Khảo sát hơn 12.000 người ở 14 thị trường, phản ánh dự định du lịch.',['site27']],
+ ['Exely: 31,58% đơn 1 khách ở EMEA và 12,16% ở APAC','Nội bộ Exely','Số liệu năm 2026. Đơn 1 khách có thể gồm khách công tác hoặc khai báo thiếu. Thiếu cơ cấu mẫu theo thị trường và loại cơ sở.',['exelyReport']]]],
+ ['Lưu trú một đêm','Bán phòng','Mở bán một đêm cho các khoảng trống giữa hai đơn. Theo dõi chi phí dọn và thời gian quay vòng phòng.', 'Lãi góp/đêm lưu trú một đêm', 'Giá thực nhận trừ hoa hồng, phí dọn và chi phí biến đổi. Đo thêm phút dọn/đơn và công suất ngày mở bán.',[
+ ['Expedia: 79% dự định có một kỳ lưu trú một đêm','Khớp nguồn gốc','Dự định có ít nhất một lần trong năm tới. Mẫu số là người tham gia khảo sát.',['expedia']],
+ ['Exely: tỷ lệ đơn một đêm tăng 53,30% → 57,38%','Nội bộ Exely','Dữ liệu 2024–2026. Thiếu kỳ chốt, số đơn và cấu trúc mẫu. Đây là tỷ trọng đơn trong tập Exely.',['exelyReport']]]],
+ ['Dịch vụ bán thêm','Trải nghiệm','Thử bán trước một dịch vụ dễ phục vụ, ví dụ bữa sáng, đưa đón hoặc trả phòng muộn.', 'Lãi góp dịch vụ/đơn đủ điều kiện', 'Đếm đơn được mời, đơn mua, hoàn tiền và chi phí phục vụ. Xem thêm tỷ lệ mua thực tế.',[
+ ['SiteMinder: 80,3% sẵn lòng trả thêm cho ≥1 trải nghiệm tại chỗ','Khớp nguồn gốc','Tự khai về mức sẵn lòng chi. Đo hành vi mua ở mức giá thực tế.',['site27']],
+ ['Exely: 7,21% → 9,10% đơn có dịch vụ trả phí','Nội bộ Exely','Tỷ lệ toàn cầu trong Exely Booking Engine, 2024–2026. APAC 2026 là 10,13%. Thiếu số đơn, cơ cấu và độ phủ dịch vụ theo cơ sở.',['exelyReport']]]],
+ ['AI hỗ trợ vận hành','Vận hành','Thử AI tóm tắt phản hồi đã ẩn danh. Đo cả thời gian kiểm tra và sửa trước khi dùng kết quả.', 'Phút xử lý ròng mỗi đợt phản hồi', 'Đo trước và trong thử nghiệm trên cùng khối lượng. Thêm tỷ lệ lỗi cần sửa làm chỉ số kiểm soát.',[
+ ['Trên 50% dùng hoặc đang mua AI tạo sinh; dưới 10% báo cáo giảm việc thủ công trên 30%','Khớp nguồn gốc','State of Distribution 2026, kỳ quan sát 12/2024–11/2025. Báo cáo nêu độ phủ hơn 58.000 cơ sở qua hơn 270 thương hiệu. Mẫu số của từng tỷ lệ cần xem trong phương pháp chi tiết.',['nyu']]]],
+ ['Tự động hóa báo cáo','Vận hành','Tự động hóa một báo cáo tuần từ file đặt phòng hoặc hệ thống quản lý. Đối soát với báo cáo đang dùng.', 'Phút lập và đối soát báo cáo/tuần', 'Chốt định nghĩa công suất, doanh thu và kênh bán. Ghi thời gian trước/sau và số lỗi đối soát.',[
+ ['Hơn 80% đội thương mại dành 1–2 ngày/tuần cho báo cáo thủ công','Khớp nguồn gốc','Cùng nghiên cứu với xu hướng AI vận hành. Đối tượng là đội thương mại khách sạn. Hộ cho thuê nên đo thời gian của quy trình mình đang dùng.',['nyu','rategain']]]],
+ ['An toàn dữ liệu lưu trú','Vận hành','Kiểm kê tài khoản, bật MFA (xác thực đa yếu tố) ở hệ thống hỗ trợ và phân công người tiếp nhận sự cố.', 'Tỷ lệ tài khoản quản trị đã bật MFA', 'Đối chiếu danh sách tài khoản hiện hành của email, OTA và hệ thống quản lý. Ghi ai xử lý khi mất quyền truy cập.',[
+ ['60% cơ sở dưới 10 nhân viên và 94% cơ sở lớn tự đánh giá đã chuẩn bị','Khớp nguồn gốc','Khảo sát các cơ sở lưu trú châu Âu. Mức sẵn sàng do cơ sở tự đánh giá, cần kiểm tra kiểm soát thực tế tại đơn vị.',['europe']]]]
+];
+
+ const exelyRecommendations = [
+   'Cập nhật thông tin hạng phòng, tiện nghi và chính sách. Rà soát SEO, cấu trúc tiêu đề, Schema.org, sitemap, robots.txt và URL chuẩn.',
+   'Ưu tiên kênh cho doanh thu thực nhận cao. Cân nhắc giảm phân bổ cho kênh phí cao khi cao điểm. Giữ giá và ưu đãi đặt trực tiếp cạnh tranh, thêm quyền lợi cho khách quay lại.',
+   'Phân nhóm theo người đi cùng, lịch sử đặt và sở thích phòng. Thử ưu đãi từng nhóm, đo lượt đặt và dành quyền lợi đặt trực tiếp cho khách chi tiêu cao.',
+   'So tốc độ đặt theo tháng với cùng kỳ để chỉnh giá, ưu đãi và số đêm tối thiểu. Điều chỉnh điều kiện thanh toán, hủy theo nhu cầu. Gửi ưu đãi đặt lại cho khách hủy vì thời tiết.',
+   'Phân tích đơn một khách theo ngày và hạng phòng. Rà soát giá, gói dịch vụ và tiện nghi, đồng thời giới thiệu lựa chọn như chỗ làm việc hoặc tour.',
+   'Mở đặt một đêm vào ngày thấp điểm, rà soát số đêm tối thiểu khi cao điểm. Cân nhắc đổi phòng giữa kỳ để lấp khoảng trống và tính đủ phí dọn, hoa hồng khi định giá.',
+   'Cho khách mua thêm dịch vụ khi đặt trực tiếp. Gửi ưu đãi phù hợp trước ngày đến và đặt mã QR để khách xem, đặt dịch vụ tại chỗ.',
+   'Chọn việc tốn thời gian để thử AI, như tổng hợp phản hồi. Đo trước và sau, tính cả thời gian kiểm tra, sửa kết quả. Dùng AI để tìm xu hướng trong dữ liệu.',
+   'Thống nhất KPI và công thức. Tự động hóa báo cáo công suất, doanh thu và hiệu quả kênh, lấy dữ liệu trực tiếp từ hệ thống quản lý.',
+   'Cấp tài khoản riêng, bật xác thực đa yếu tố và rà soát quyền. Tập huấn nhận diện lừa đảo, lập quy trình báo sự cố và kiểm tra cách nhà cung cấp bảo vệ dữ liệu khách.'
+ ];
+ const initial = () => ({profile:{name:'',type:'',location:''}, items:trends.map(t=>({
+   fit:'',impact:'',ready:'',local:'',invest:false,quarter:'Q1',owner:'',action:t[2],
+   kpi:t[3],baseline:'',target:'',actual:'',decision:'Đang chuẩn bị'
+ }))});
+ let state = initial();
+ const storageKey = 'chien-luoc-luu-tru-2027-v1';
+ let storageAvailable = true;
+ try {
+   const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+   if (saved?.items?.length === trends.length) {
+     state.profile = {...state.profile,...saved.profile};
+     state.items = state.items.map((item,i)=>({...item,...saved.items[i]}));
+   }
+ } catch {storageAvailable = false;}
+ let tab = 'assessment';
+ const byId = id => document.getElementById(id);
+ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+ })[char]);
+ const filled = value => String(value ?? '').trim().length > 0;
+ const score = item => ['fit','impact','ready'].every(key=> /^[1-5]$/.test(item[key]))
+   ? Number(item.fit)*8 + Number(item.impact)*7 + Number(item.ready)*5 : null;
+ function verdict(item) {
+   const value = score(item);
+   if (value === null) return 'Chưa chấm đủ';
+   if (value < 60) return 'Theo dõi';
+   if (!filled(item.local)) return 'Thu thập số liệu';
+   return value >= 80 ? 'Ưu tiên thử' : 'Cân nhắc thử';
+ }
+ const titles = {assessment:'Đánh giá xu hướng',plan:'Kế hoạch 2027',evidence:'Kiểm chứng nguồn'};
+ const hints = {
+   assessment:'Thang điểm 1 (thấp) đến 5 (cao). Mức phù hợp 40%, tác động 35%, khả năng triển khai 25%. Điểm ưu tiên thử từ 80, cân nhắc từ 60. Hai mức này cần ghi nhận dữ liệu tại cơ sở.',
+   plan:'Chọn việc trong mục Đánh giá. Khi thử nghiệm, ghi mốc so sánh, mục tiêu, kết quả và quyết định sau thử.',
+   evidence:'Đối chiếu theo từng phát biểu trong PDF, cập nhật ngày 09/12/2026.'
+ };
+ function save() {
+   try {localStorage.setItem(storageKey,JSON.stringify(state)); storageAvailable = true;}
+   catch {storageAvailable = false;}
+   showStatus();
+ }
+ function showStatus(message) {
+   byId('status').textContent = message ?? (storageAvailable
+     ? 'Dữ liệu được lưu trong trình duyệt này.'
+     : 'Trình duyệt đang chặn lưu dữ liệu. Hãy xuất CSV hoặc in kế hoạch trước khi đóng.');
+ }
+ function counts(){
+   byId('rated').textContent = state.items.filter(x=>score(x)!==null).length + '/10';
+   byId('local').textContent = state.items.filter(x=>filled(x.local)).length;
+   byId('planned').textContent = state.items.filter(x=>x.invest).length;
+ }
+ function link(key,label=links[key][0]) {
+   return anchor(links[key][1],label);
+ }
+ function reportPageLink(i) {
+   const page=i+3;
+   return anchor(links.exelyReport[1]+'#page='+page,'PDF tr. '+String(page).padStart(2,'0'));
+ }
+ function anchor(url,label) {
+   return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
+ }
+ function field(i,key,label,options) {
+   const val=state.items[i][key];
+   const attrs=' data-i="'+i+'" data-field="'+key+'"';
+   let input;
+   if (options) input='<select'+attrs+'>'+options.map(([v,t])=>'<option value="'+esc(v)+'"'+(val===v?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
+   else if (key==='local'||key==='action') input='<textarea'+attrs+(key==='local'?' placeholder="Kỳ đo, số liệu, phân khúc và nguồn nội bộ"':'')+'>'+esc(val)+'</textarea>';
+   else input='<input'+attrs+' value="'+esc(val)+'">';
+   return '<label>'+esc(label)+input+'</label>';
+ }
+ const ratings=[['','Chọn điểm'],['1','1 · Rất thấp'],['2','2 · Thấp'],['3','3 · Trung bình'],['4','4 · Cao'],['5','5 · Rất cao']];
+ const options=values=>values.map(x=>[x,x]);
+ const exelyReading = {0:'exelyAi',1:'exelyOta',3:'exelyPeak',6:'exelyUpsell'};
+ function recommendationsView() {
+   return '<h2 id="recommendations-title">Khuyến nghị từ Exely</h2>'
+     +'<p class="sub">Tóm tắt theo báo cáo Exely, trang 03–12. Chọn tên xu hướng để mở phần chấm điểm tương ứng.</p>'
+     +'<div class="sources">'+link('exelyReport')+link('exelyLibrary')+'</div>'
+     +'<ol class="recommendation-list">'+trends.map((trend,i)=>
+       '<li><h3><button type="button" class="recommendation-link" data-assess="'+i+'">'+esc(trend[0])+'</button></h3>'
+       +'<p>'+esc(exelyRecommendations[i])+'</p><div class="sources">'
+       +reportPageLink(i)
+       +(exelyReading[i]?link(exelyReading[i]):'')+'</div></li>'
+     ).join('')+'</ol>';
+ }
+ const rowTitle=i=>'<div><h3>'+esc(trends[i][0])+'</h3><div class="meta">'+esc(trends[i][1])+' · PDF tr. '+String(i+3).padStart(2,'0')+'</div></div>';
+ function ratingView(item){
+   const value = score(item);
+   return (value===null?'':value+'/100 · ')+esc(verdict(item))+(value===null?'':'<div class="scorebar" aria-hidden="true"><i style="width:'+value+'%"></i></div>');
+ }
+ function assessment(i) {
+   const item=state.items[i],t=trends[i];
+   return '<details class="row" data-row="'+i+'"><summary>'+rowTitle(i)+'<div class="rating" id="rating-'+i+'">'+ratingView(item)+'</div></summary><div class="body">'
+    +'<p>'+esc(t[2])+'</p><div class="grid">'+field(i,'fit','Phù hợp với khách và loại hình',ratings)+field(i,'impact','Tác động đến mục tiêu',ratings)+field(i,'ready','Khả năng triển khai',ratings)+'</div>'
+    +'<div class="note"><strong>KPI gợi ý</strong><br>'+esc(t[3])+'. '+esc(t[4])+'</div>'+field(i,'local','Dữ liệu tại cơ sở')
+    +'<div class="actions"><button type="button" data-i="'+i+'" data-add class="'+(item.invest?'':'primary')+'">'+(item.invest?'Bỏ khỏi kế hoạch':'Thêm vào kế hoạch')+'</button><button type="button" data-evidence="'+i+'">Xem nguồn xu hướng</button></div></div></details>';
+ }
+ function plan(i) {
+   return '<article class="row"><div class="heading">'+rowTitle(i)+'<span class="tag">'+esc(verdict(state.items[i]))+'</span></div><div class="body">'
+    +field(i,'action','Việc sẽ thử')+'<div class="grid">'+field(i,'quarter','Quý bắt đầu',options(['Q1','Q2','Q3','Q4']))+field(i,'owner','Người phụ trách')+field(i,'decision','Quyết định',options(['Đang chuẩn bị','Đang thử','Mở rộng','Điều chỉnh','Dừng']))+'</div>'
+    +'<div class="grid two">'+field(i,'kpi','Chỉ số đo (KPI)')+field(i,'baseline','Mốc so sánh (giá trị, đơn vị, kỳ đo)')+field(i,'target','Mục tiêu (giá trị, đơn vị, kỳ đo)')+field(i,'actual','Kết quả đo (giá trị, đơn vị, kỳ đo)')+'</div></div></article>';
+ }
+ function evidence(i) {
+   return '<details class="evidence" id="source-'+i+'"><summary>'+rowTitle(i)+'<span class="meta">'+trends[i][5].length+' phát biểu</span></summary><div class="body"><div class="sources">'+reportPageLink(i)+'</div>'
+   +trends[i][5].map(([finding,status,note,keys])=>'<article class="finding"><h3>'+esc(finding)+'</h3><span class="tag '+(status==='Khớp nguồn gốc'?'':'caution')+'">'+esc(status)+'</span><p>'+esc(note)+'</p>'+externalSources(keys)+'</article>').join('')+'</div></details>';
+ }
+ function externalSources(keys) {
+   const sources=keys.filter(key=>key!=='exelyReport').map(key=>link(key)).join('');
+   return sources?'<div class="sources">'+sources+'</div>':'';
+ }
+ const evidenceIntro = () => '<article class="evidence"><h3>Độ tin cậy của báo cáo Exely</h3><p>Exely cung cấp phần mềm đặt phòng và quản lý kênh. Báo cáo có giá trị để tìm ý tưởng thử nghiệm.</p>'
+   +'<div class="note"><strong>Nguồn báo cáo 2027</strong><p>Xem reporthotel.pdf.</p></div>';
+ function ordering(){
+   return trends.map((_,i)=>i).sort((a,b)=>(score(state.items[b])??-1)-(score(state.items[a])??-1)||a-b);
+ }
+ function plannedOrder(){
+   return ordering().filter(i=>state.items[i].invest).sort((a,b)=>state.items[a].quarter.localeCompare(state.items[b].quarter));
+ }
+ function render(focus=false) {
+   for (const b of document.querySelectorAll('[data-tab]')) {
+     if (b.dataset.tab===tab) b.setAttribute('aria-current','page');
+     else b.removeAttribute('aria-current');
+   }
+   byId('recommendations').hidden=tab!=='assessment';
+   byId('title').textContent=titles[tab];
+   byId('hint').textContent=hints[tab];
+   byId('toolbar').innerHTML=tab==='assessment' ? '<button data-sort>Sắp xếp theo điểm</button>'
+    : tab==='plan' ? '<button data-print>In kế hoạch / PDF</button><button class="primary" data-export>Xuất CSV</button>' : '';
+   const indices=trends.map((_,i)=>i);
+   if(tab==='assessment') byId('screen').innerHTML=indices.map(assessment).join('');
+   if(tab==='plan') byId('screen').innerHTML=plannedOrder().map(plan).join('')||'<p class="empty">Chưa có việc nào. Mở một xu hướng trong mục Đánh giá rồi chọn “Thêm vào kế hoạch”.</p>';
+   if(tab==='evidence') byId('screen').innerHTML=evidenceIntro()+indices.map(evidence).join('');
+   counts();
+   if(focus) byId('title').focus();
+ }
+ function sheetCell(value){
+   const text=String(value??'');
+   return '"'+(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(text) ? "'" : '')+text.replaceAll('"','""')+'"';
+ }
+ function csv(){
+   const headers=['Cơ sở','Loại hình','Địa bàn','Xu hướng','Trang PDF','Phù hợp','Tác động','Khả năng triển khai','Điểm','Gợi ý','Dữ liệu cơ sở','Đưa vào kế hoạch','Quý','Phụ trách','Việc sẽ thử','KPI','Mốc so sánh','Mục tiêu','Kết quả','Quyết định'];
+   const rows=ordering().map(i=>{
+     const a=state.items[i];
+     return [state.profile.name,state.profile.type,state.profile.location,trends[i][0],i+3,a.fit,a.impact,a.ready,score(a),verdict(a),a.local,a.invest?'Có':'',...(a.invest?[a.quarter,a.owner,a.action,a.kpi,a.baseline,a.target,a.actual,a.decision]:Array(8).fill(''))];
+   });
+   const url=URL.createObjectURL(new Blob(['\uFEFF'+[headers,...rows].map(row=>row.map(sheetCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');
+   a.href=url;
+   a.download='Danh_gia_va_ke_hoach_luu_tru_2027.csv';
+   document.body.append(a);
+   a.click();
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),5000);
+ }
+ function printPlan(){
+   const header='<h1>Kế hoạch lưu trú 2027</h1><p>'+Object.values(state.profile).filter(filled).map(esc).join(' · ')+'</p>';
+   const entries=plannedOrder().map(i=>{
+     const a=state.items[i];
+     const lines=[['Việc sẽ thử',a.action],['Người phụ trách',a.owner],['KPI',a.kpi],['Mốc so sánh',a.baseline],['Mục tiêu',a.target],['Kết quả',a.actual],['Quyết định',a.decision],['Dữ liệu tại cơ sở',a.local]];
+     return '<article><h3>'+esc(a.quarter)+' · '+esc(trends[i][0])+'</h3><p>'+esc(verdict(a))+' · PDF tr. '+(i+3)+'</p>'
+       +lines.map(([label,val])=>'<div><strong>'+esc(label)+'</strong> · '+(filled(val)?esc(val).replaceAll('\n','<br>'):'Chưa nhập')+'</div>').join('')+'</article>';
+   });
+   byId('paper').innerHTML=header+(entries.join('')||'<p>Chưa có việc trong kế hoạch.</p>');
+   window.print();
+ }
+ document.addEventListener('input',event=>{
+   const el=event.target;
+   if(el.dataset.profile) state.profile[el.dataset.profile]=el.value;
+   else if(el.dataset.field) {
+     const i=Number(el.dataset.i);
+     state.items[i][el.dataset.field]=el.value;
+     const rating=byId('rating-'+i);
+     if(rating) rating.innerHTML=ratingView(state.items[i]);
+     counts();
+   } else return;
+   save();
+ });
+ document.addEventListener('click',event=>{
+   const button=event.target.closest('button');
+   if(!button)return;
+   const d=button.dataset;
+   if(d.tab) {tab=d.tab;render(true);}
+   if(d.add!==undefined) {
+     const item=state.items[Number(d.i)];
+     item.invest=!item.invest;
+     button.textContent=item.invest?'Bỏ khỏi kế hoạch':'Thêm vào kế hoạch';
+     button.classList.toggle('primary',!item.invest);
+     counts();
+     save();
+   }
+   if(d.assess!==undefined) {
+     const detail=byId('screen').querySelector('[data-row="'+d.assess+'"]');
+     detail.open=true;
+     detail.querySelector('summary').focus();
+   }
+   if(d.evidence!==undefined) {
+     tab='evidence';
+     render();
+     const detail=byId('source-'+d.evidence);
+     detail.open=true;
+     detail.querySelector('summary').focus();
+   }
+   if(d.sort!==undefined) {
+     const rows=Array.from(byId('screen').children);
+     const sorted=ordering().map(i=>rows.find(row=>Number(row.dataset.row)===i));
+     byId('screen').append(...sorted);
+     showStatus('Đã sắp xếp theo điểm giảm dần.');
+   }
+   if(d.export!==undefined) csv();
+   if(d.print!==undefined) printPlan();
+ });
+ for (const el of document.querySelectorAll('[data-profile]')) el.value=state.profile[el.dataset.profile];
+ byId('recommendations').innerHTML=recommendationsView();
+ render();
+ showStatus();
+</script>
+</body>
+</html>
